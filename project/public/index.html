@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ward 06 Civic Council</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- top bar -->
+  <div class="top-bar">
+    <span>METROPOLITAN WARD 06 | Civic Helpline: 1800-419-0200</span>
+    <a href="login.html">Staff Login</a>
+  </div>
+
+  <!-- header -->
+  <header>
+    <div class="logo">
+      <h2>Ward 06 Civic Council</h2>
+      <span>Official Administrative Portal</span>
+    </div>
+
+    <nav>
+      <a href="#">Home</a>
+      <button onclick="showUpcoming()">Upcoming Notices</button>
+      <button onclick="showPast()">Past Notices</button>
+      <a href="#events">Events</a>
+      <a href="#services">Services</a>
+      <a href="#in-office">In-Office Desk</a>
+    </nav>
+  </header>
+
+  <!-- alert -->
+  <div class="alert">
+    <b>NOTICE:</b> Check the notices section below for the latest announcements from the ward office.
+    <a href="#notices">Read more</a>
+  </div>
+
+  <main>
+
+    <!-- hero -->
+    <section class="box hero">
+      <p class="small-heading">Metropolitan Ward 06 - Public Governance Portal</p>
+      <h1>Accountable Public Governance &amp; Community Services</h1>
+      <p>Central place for gazette circulars, assembly registers and neighborhood civic services.</p>
+
+      <div class="buttons">
+        <button class="tab-btn tab-active" id="btn-upcoming" onclick="showUpcoming()">Upcoming Notices</button>
+        <button class="tab-btn" id="btn-past" onclick="showPast()">Past Gazette</button>
+        <a class="btn" href="#events">Register for Events</a>
+      </div>
+    </section>
+
+    <!-- services -->
+    <section id="services">
+      <div class="section-title">
+        <p class="small-heading">Citizen Portals</p>
+        <h2>Standard Citizen Requests &amp; Filing</h2>
+      </div>
+
+      <div class="cards">
+        <div class="card">
+          <h3>In-Office Registration</h3>
+          <p>No internet or online payment? Register in person at the ward office.</p>
+          <a href="#in-office">Read guide &rarr;</a>
+        </div>
+
+        <div class="card">
+          <h3>Ward Event Registry</h3>
+          <p>Reserve seats for training programs, town halls and volunteer drives.</p>
+          <a href="#events">View Schedule &rarr;</a>
+        </div>
+
+        <div class="card">
+          <h3>Civic Grievance Desk</h3>
+          <p>Submit and track issues about sanitation, road works and water.</p>
+          <a href="#">Lodge Ticket &rarr;</a>
+        </div>
+
+        <div class="card">
+          <h3>Municipal Dues &amp; Tax</h3>
+          <p>Check property tax, fee statements and download payment receipts.</p>
+          <a href="#">Payment Portal &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- notices (filled in by script.js) -->
+    <section id="notices">
+      <div class="section-title">
+        <p class="small-heading">Public Record Gazette</p>
+        <h2 id="notice-heading">Active Circulars &amp; Upcoming Ward Notices</h2>
+      </div>
+
+      <div class="cards" id="upcoming-notices"></div>
+
+      <div class="table-box" id="past-notices" style="display: none;"></div>
+    </section>
+
+    <!-- events (filled in by script.js) -->
+    <section id="events">
+      <div class="section-title">
+        <p class="small-heading">Civic Schedule</p>
+        <h2>Upcoming Community Events &amp; Training Programs</h2>
+      </div>
+
+      <div class="cards" id="event-list"></div>
+    </section>
+
+    <!-- in office -->
+    <section class="box in-office" id="in-office">
+      <div>
+        <p class="small-heading">Charter Section 14-A - Offline Access Guarantee</p>
+        <h3>No Internet or Online Payment? Walk-in Registration Available</h3>
+        <p>Residents without internet, a smartphone or online payment can register in person at Counter B4. Cash payments are accepted and you will get a paper receipt.</p>
+      </div>
+      <button class="btn-light" onclick="openOffice()">Read In-Office Guide</button>
+    </section>
+
+  </main>
+
+  <!-- footer -->
+  <footer>
+    <div class="footer-columns">
+      <div>
+        <h4>Ward 06 Civic Council</h4>
+        <p>Open and accountable municipal governance for residents, homeowners and local businesses.</p>
+      </div>
+
+      <div>
+        <h4>Citizen Services</h4>
+        <ul>
+          <li><a href="#notices">Gazette &amp; Circulars</a></li>
+          <li><a href="#services">Incident Tickets</a></li>
+          <li><a href="#events">Event Registration</a></li>
+          <li><a href="#in-office">Offline Desk</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li>Toll-Free: 1800-419-0200</li>
+          <li>Email: ward06@civic.gov.org</li>
+          <li>Mon-Fri, 08:30-17:00</li>
+          <li>Civic Hall, Room B4</li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#">Public Records Act</a></li>
+          <li><a href="#">Right to Information</a></li>
+          <li><a href="#">Accessibility Policy</a></li>
+          <li><a href="#">Privacy Notice</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="copyright">&copy; 2026 Ward 06 Civic Council. All rights reserved.</p>
+  </footer>
+
+
+  <!-- ========== POPUP 1: event details ========== -->
+  <div class="modal" id="details-modal">
+    <div class="modal-box">
+      <h2 id="details-title">Event</h2>
+      <p id="details-desc"></p>
+
+      <div class="details-list">
+        <p><b>Date &amp; Time:</b> <span id="details-time"></span></p>
+        <p><b>Fee:</b> <span id="details-fee"></span></p>
+        <p><b>Published on:</b> <span id="details-publish"></span></p>
+        <p><b>Register by:</b> <span id="details-deadline"></span></p>
+      </div>
+
+      <div class="modal-buttons">
+        <button class="btn-light" onclick="closeDetails()">Close</button>
+        <button class="btn" onclick="registerFromDetails()">Register Now</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== POPUP 2: in-office guide ========== -->
+  <div class="modal" id="office-modal">
+    <div class="modal-box">
+      <h2>In-Office Desk Procedure</h2>
+      <p>If you do not have home internet or a way to pay online, you can use our walk-in service.</p>
+      <ol>
+        <li><b>Arrive at Room B4:</b> take a paper queue slip from the desk.</li>
+        <li><b>Tell the staff which event:</b> the ward assistant enters your details in the register.</li>
+        <li><b>Pay in cash:</b> if the event has a fee, pay at the counter and keep your paper receipt.</li>
+      </ol>
+      <div class="modal-buttons">
+        <button class="btn-light" onclick="closeOffice()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="api.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment - Ward 06</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="top-bar">
+    <span>METROPOLITAN WARD 06</span>
+    <a href="index.html">Website</a>
+  </div>
+
+  <!-- this page opens when the customer scans their QR code -->
+  <div class="pay-box">
+
+    <p id="message" class="empty">Loading payment...</p>
+
+    <div id="checkout-section" style="display: none;">
+      <p class="small-heading">Payment</p>
+      <h1 id="checkout-title"></h1>
+      <p>Registration for <b id="checkout-name"></b></p>
+
+      <!-- the amount comes from the database, set by the admin -->
+      <div class="amount-box">
+        <span class="small-heading">Amount to pay</span>
+        <p class="amount" id="checkout-amount"></p>
+      </div>
+
+      <p class="error" id="checkout-error"></p>
+
+      <button class="btn" id="checkout-btn" onclick="proceedToPay()">Proceed to pay</button>
+    </div>
+
+    <div id="success-section" class="success" style="display: none;"></div>
+
+  </div>
+
+  <script src="api.js"></script>
+  <script src="checkout.js"></script>
+</body>
+</html>

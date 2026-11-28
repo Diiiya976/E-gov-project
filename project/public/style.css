@@ -1,0 +1,689 @@
+/* Ward 06 Civic Council website
+   one stylesheet for the public page, login page and dashboard */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #e8eaf0;
+  color: #2e3040;
+  font-size: 14px;
+}
+
+a {
+  color: #6366f1;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h1, h2, h3, h4 {
+  margin: 0;
+}
+
+p {
+  line-height: 1.5;
+}
+
+/* ---------- top bar ---------- */
+
+.top-bar {
+  background-color: #f0f2f8;
+  border-bottom: 1px solid #d0d2dc;
+  padding: 6px 30px;
+  font-size: 12px;
+  display: flex;
+  justify-content: space-between;
+}
+
+/* ---------- header ---------- */
+
+header {
+  background-color: white;
+  border-bottom: 1px solid #d0d2dc;
+  padding: 12px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo h2 {
+  font-size: 18px;
+}
+
+.logo span {
+  font-size: 11px;
+  color: #6c6e7e;
+  text-transform: uppercase;
+}
+
+nav a {
+  color: #2e3040;
+  margin-left: 18px;
+  font-size: 14px;
+}
+
+nav button {
+  background: none;
+  border: none;
+  font-size: 14px;
+  margin-left: 18px;
+  cursor: pointer;
+  color: #2e3040;
+}
+
+/* ---------- alert ---------- */
+
+.alert {
+  background-color: #fee2e2;
+  color: #991b1b;
+  padding: 10px 30px;
+  font-size: 13px;
+}
+
+/* ---------- main layout ---------- */
+
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 25px 20px;
+}
+
+section {
+  margin-bottom: 40px;
+}
+
+.section-title {
+  border-bottom: 1px solid #d0d2dc;
+  padding-bottom: 8px;
+  margin-bottom: 15px;
+}
+
+.small-heading {
+  font-size: 11px;
+  font-weight: bold;
+  color: #6c6e7e;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.box {
+  background-color: white;
+  border: 1px solid #d0d2dc;
+  border-radius: 6px;
+  padding: 20px;
+}
+
+.empty {
+  color: #6c6e7e;
+  font-style: italic;
+}
+
+/* ---------- hero ---------- */
+
+.hero h1 {
+  font-size: 28px;
+  margin: 10px 0;
+}
+
+.buttons {
+  margin-top: 25px;
+  padding-top: 20px;
+  border-top: 1px solid #d0d2dc;
+}
+
+/* ---------- buttons ---------- */
+
+.btn {
+  background-color: #6366f1;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.btn:hover {
+  background-color: #818cf8;
+  text-decoration: none;
+}
+
+.btn-light {
+  background-color: white;
+  color: #2e3040;
+  border: 1px solid #d0d2dc;
+  padding: 8px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.btn-light:hover {
+  background-color: #e2e4ea;
+}
+
+.btn-delete {
+  background-color: white;
+  color: #dc2626;
+  border: 1px solid #dc2626;
+  padding: 4px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.btn-delete:hover {
+  background-color: #fee2e2;
+}
+
+.tab-btn {
+  background-color: #f0f2f8;
+  border: 1px solid #d0d2dc;
+  padding: 8px 14px;
+  cursor: pointer;
+  font-size: 13px;
+  margin-right: 5px;
+  border-radius: 4px;
+}
+
+.tab-active {
+  background-color: white;
+  color: #6366f1;
+  font-weight: bold;
+}
+
+/* ---------- cards ---------- */
+
+.cards {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.card {
+  background-color: white;
+  border: 1px solid #d0d2dc;
+  border-radius: 6px;
+  padding: 18px;
+  width: calc(25% - 12px);
+}
+
+.card:hover {
+  border-color: #6366f1;
+}
+
+.card h3 {
+  font-size: 15px;
+  margin-bottom: 8px;
+}
+
+.card p {
+  font-size: 13px;
+  color: #585a68;
+}
+
+/* notices and events use 3 per row */
+.notice,
+.event {
+  background-color: white;
+  border: 1px solid #d0d2dc;
+  border-radius: 6px;
+  padding: 18px;
+  width: calc(33.33% - 10px);
+}
+
+.notice h3,
+.event h3 {
+  font-size: 15px;
+  margin: 10px 0;
+}
+
+.notice p,
+.event p {
+  font-size: 13px;
+  color: #585a68;
+}
+
+.tag {
+  background-color: #f0f2f8;
+  border: 1px solid #d0d2dc;
+  padding: 2px 6px;
+  font-size: 11px;
+  border-radius: 3px;
+}
+
+.date {
+  font-size: 11px;
+  color: #8a8c9a;
+  float: right;
+}
+
+.file {
+  border-top: 1px solid #d0d2dc;
+  margin-top: 15px;
+  padding-top: 10px;
+  font-size: 12px;
+}
+
+.event-info {
+  border-top: 1px solid #d0d2dc;
+  padding-top: 10px;
+  margin: 15px 0;
+  font-size: 12px;
+}
+
+.event-info p {
+  margin: 5px 0;
+  color: #6c6e7e;
+}
+
+.free {
+  color: #047857;
+  font-weight: bold;
+  font-size: 12px;
+  float: right;
+}
+
+.paid {
+  color: #6366f1;
+  font-weight: bold;
+  font-size: 12px;
+  float: right;
+}
+
+/* ---------- tables ---------- */
+
+.table-box {
+  overflow: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: white;
+}
+
+th {
+  background-color: #f0f2f8;
+  text-align: left;
+  padding: 10px;
+  font-size: 12px;
+  text-transform: uppercase;
+  color: #6c6e7e;
+}
+
+td {
+  padding: 10px;
+  border-top: 1px solid #d0d2dc;
+  font-size: 13px;
+}
+
+/* ---------- in office banner ---------- */
+
+.in-office {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+/* ---------- footer ---------- */
+
+footer {
+  background-color: white;
+  border-top: 1px solid #d0d2dc;
+  padding: 30px;
+  font-size: 13px;
+}
+
+.footer-columns {
+  display: flex;
+  gap: 30px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.footer-columns div {
+  flex: 1;
+}
+
+.footer-columns ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-columns li {
+  margin: 6px 0;
+}
+
+.copyright {
+  text-align: center;
+  margin-top: 25px;
+  font-size: 12px;
+  color: #8a8c9a;
+}
+
+/* ---------- forms (used everywhere) ---------- */
+
+label {
+  display: block;
+  margin-top: 12px;
+  font-weight: bold;
+  font-size: 13px;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="password"],
+input[type="date"],
+input[type="datetime-local"],
+input[type="number"],
+textarea,
+select {
+  width: 100%;
+  padding: 8px;
+  margin-top: 4px;
+  border: 1px solid #d0d2dc;
+  border-radius: 4px;
+  font-size: 13px;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+textarea {
+  height: 90px;
+}
+
+.hint {
+  font-size: 12px;
+  color: #6c6e7e;
+  font-weight: normal;
+}
+
+.row {
+  display: flex;
+  gap: 15px;
+}
+
+.row div {
+  flex: 1;
+}
+
+/* ---------- popup windows (modals) ---------- */
+
+.modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+
+.modal-box {
+  background-color: white;
+  width: 500px;
+  max-width: 90%;
+  max-height: 90%;
+  overflow: auto;
+  border-radius: 6px;
+  padding: 20px;
+}
+
+.modal-box h2 {
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+.details-list p {
+  margin: 8px 0;
+}
+
+.modal-buttons {
+  margin-top: 20px;
+  text-align: right;
+}
+
+/* ---------- login page ---------- */
+
+.login-box {
+  background-color: white;
+  border: 1px solid #d0d2dc;
+  border-radius: 6px;
+  padding: 30px;
+  width: 360px;
+  max-width: 90%;
+  margin: 60px auto;
+}
+
+.login-box h2 {
+  margin-bottom: 5px;
+}
+
+.login-box .btn {
+  width: 100%;
+  margin-top: 20px;
+  padding: 10px;
+}
+
+.error {
+  color: #dc2626;
+  font-size: 13px;
+  margin-top: 10px;
+}
+
+/* ---------- staff dashboard ---------- */
+
+.dash {
+  display: flex;
+  min-height: 600px;
+}
+
+.sidebar {
+  width: 210px;
+  background-color: white;
+  border-right: 1px solid #d0d2dc;
+  padding: 15px;
+}
+
+.side-btn {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: none;
+  padding: 10px;
+  margin-bottom: 4px;
+  font-size: 14px;
+  cursor: pointer;
+  border-radius: 4px;
+  color: #2e3040;
+}
+
+.side-btn:hover {
+  background-color: #f0f2f8;
+}
+
+.side-active {
+  background-color: #e0e2ff;
+  color: #6366f1;
+  font-weight: bold;
+}
+
+.dash-main {
+  flex: 1;
+  padding: 25px;
+}
+
+.tab-content {
+  display: none;
+}
+
+.tab-content h2 {
+  margin-bottom: 5px;
+}
+
+.tab-content .box {
+  margin-top: 20px;
+}
+
+.tab-content h3 {
+  margin-bottom: 10px;
+}
+
+.summary {
+  display: flex;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.summary div {
+  flex: 1;
+  background-color: white;
+  border: 1px solid #d0d2dc;
+  border-radius: 6px;
+  padding: 15px;
+}
+
+.summary span {
+  font-size: 11px;
+  text-transform: uppercase;
+  color: #6c6e7e;
+}
+
+.summary h2 {
+  font-size: 26px;
+  margin-top: 6px;
+}
+
+.status-open {
+  color: #047857;
+  font-weight: bold;
+}
+
+.status-closed {
+  color: #dc2626;
+  font-weight: bold;
+}
+
+.status-scheduled {
+  color: #b45309;
+  font-weight: bold;
+}
+
+/* ---------- small screens ---------- */
+
+@media (max-width: 800px) {
+  .in-office,
+  .footer-columns,
+  .row,
+  .summary,
+  .dash {
+    flex-direction: column;
+  }
+
+  .card,
+  .notice,
+  .event {
+    width: 100%;
+  }
+
+  header {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .sidebar {
+    width: 100%;
+  }
+}
+
+/* ---------- QR / payment page (pay.html) ---------- */
+
+.pay-box {
+  background-color: white;
+  border: 1px solid #d0d2dc;
+  border-radius: 6px;
+  padding: 25px;
+  max-width: 500px;
+  margin: 30px auto;
+}
+
+.pay-box h1 {
+  font-size: 22px;
+  margin: 8px 0;
+}
+
+.amount-box {
+  background-color: #f0f2f8;
+  border: 1px solid #d0d2dc;
+  border-radius: 6px;
+  text-align: center;
+  padding: 15px;
+  margin: 15px 0;
+}
+
+.amount {
+  font-size: 34px;
+  font-weight: bold;
+  color: #6366f1;
+  margin: 5px 0 0 0;
+}
+
+.success {
+  background-color: #d1fae5;
+  border: 1px solid #047857;
+  border-radius: 6px;
+  padding: 15px;
+  margin-top: 15px;
+}
+
+.pay-box .btn {
+  width: 100%;
+  margin-top: 20px;
+  padding: 12px;
+  font-size: 15px;
+}
+
+/* ---------- QR popup in the dashboard ---------- */
+
+.qr-image {
+  display: block;
+  margin: 10px auto;
+  width: 250px;
+  height: 250px;
+}
+
+.qr-link {
+  word-break: break-all;
+  font-size: 12px;
+  color: #6c6e7e;
+  text-align: center;
+}
+
+/* payment status colours */
+
+.status-paid {
+  color: #047857;
+  font-weight: bold;
+}
+
+.status-pending {
+  color: #b45309;
+  font-weight: bold;
+}
+
+.status-free {
+  color: #6c6e7e;
+  font-weight: bold;
+}

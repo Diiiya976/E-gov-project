@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Event Registration - Ward 06</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="top-bar">
+    <span>METROPOLITAN WARD 06</span>
+    <a href="index.html">&larr; Back to website</a>
+  </div>
+
+  <div class="pay-box">
+
+    <!-- shown while the page loads or if the event cannot be found -->
+    <p id="message" class="empty">Loading event...</p>
+
+    <!-- STEP 1: event information and the personal information form -->
+    <div id="event-section" style="display: none;">
+      <p class="small-heading">Event Registration</p>
+      <h1 id="event-title"></h1>
+      <p id="event-desc"></p>
+      <p><b>Date &amp; Time:</b> <span id="event-time"></span></p>
+      <p><b>Register by:</b> <span id="event-deadline"></span></p>
+
+      <!-- the amount comes from the database, set by the admin -->
+      <div class="amount-box">
+        <span class="small-heading">Amount to pay</span>
+        <p class="amount" id="event-amount"></p>
+      </div>
+
+      <form id="pay-form" onsubmit="submitForm(); return false;">
+        <label for="full-name">Full Name *</label>
+        <input type="text" id="full-name" required>
+
+        <label for="email">Email *</label>
+        <input type="email" id="email" required>
+
+        <label for="phone">Phone *</label>
+        <input type="tel" id="phone" required>
+
+        <label for="address">Address *</label>
+        <input type="text" id="address" required>
+
+        <label for="gender">Gender *</label>
+        <select id="gender" required>
+          <option value="">-- choose --</option>
+          <option value="female">Female</option>
+          <option value="male">Male</option>
+          <option value="other">Other</option>
+        </select>
+
+        <p class="error" id="form-error"></p>
+
+        <button type="submit" class="btn" id="continue-btn">Continue</button>
+      </form>
+    </div>
+
+    <!-- STEP 2: the QR code and the amount (shown after the form is filled in) -->
+    <div id="payment-section" style="display: none;">
+      <p class="small-heading">Step 2 - Payment</p>
+      <h1 id="payment-title"></h1>
+      <p>Hello <b id="payment-name"></b>, you are almost done.</p>
+
+      <div class="amount-box">
+        <span class="small-heading">Amount to pay</span>
+        <p class="amount" id="payment-amount"></p>
+      </div>
+
+      <img class="qr-image" id="payment-qr" alt="Payment QR code">
+      <p class="center hint">Scan this QR code with your phone camera to open the payment page.</p>
+      <p class="center hint">Already on your phone? Just press the button below.</p>
+
+      <p class="error" id="payment-error"></p>
+
+      <button class="btn" id="proceed-btn" onclick="proceedToPay()">Proceed to pay</button>
+    </div>
+
+    <!-- shown when the registration is complete -->
+    <div id="success-section" class="success" style="display: none;"></div>
+
+  </div>
+
+  <script src="api.js"></script>
+  <script src="pay.js"></script>
+</body>
+</html>

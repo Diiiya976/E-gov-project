@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Staff Dashboard - Ward 06</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <div class="logo">
+      <h2>Staff Dashboard</h2>
+      <span>Ward 06 Civic Council</span>
+    </div>
+    <nav>
+      <a href="index.html">View website</a>
+      <button onclick="logout()">Logout</button>
+    </nav>
+  </header>
+
+  <div class="dash">
+
+    <!-- left menu -->
+    <div class="sidebar">
+      <button class="side-btn side-active" id="btn-overview" onclick="showTab('overview')">Overview</button>
+      <button class="side-btn" id="btn-notice" onclick="showTab('notice')">Publish Notice</button>
+      <button class="side-btn" id="btn-event" onclick="showTab('event')">Create Event</button>
+      <button class="side-btn" id="btn-participants" onclick="showTab('participants')">Participants</button>
+      <button class="side-btn" id="btn-office" onclick="showTab('office')">In-Office Registration</button>
+    </div>
+
+    <div class="dash-main">
+
+      <!-- ===== TAB 1: overview ===== -->
+      <div class="tab-content" id="tab-overview" style="display: block;">
+        <h2>Overview</h2>
+        <p>All events that are currently open for registration.</p>
+
+        <div class="summary">
+          <div>
+            <span>Open events</span>
+            <h2 id="count-events">0</h2>
+          </div>
+          <div>
+            <span>Notices published</span>
+            <h2 id="count-notices">0</h2>
+          </div>
+          <div>
+            <span>Total participants</span>
+            <h2 id="count-people">0</h2>
+          </div>
+        </div>
+
+        <div class="box table-box" id="open-events"></div>
+
+      </div>
+
+      <!-- ===== TAB 2: publish notice ===== -->
+      <div class="tab-content" id="tab-notice">
+        <h2>Publish Notice</h2>
+        <p>Notices appear on the public home page.</p>
+
+        <div class="box">
+          <form onsubmit="publishNotice(); return false;" id="notice-form">
+            <label for="notice-title">Title *</label>
+            <input type="text" id="notice-title" required>
+
+            <label for="notice-desc">Description *</label>
+            <textarea id="notice-desc" required></textarea>
+
+            <label for="notice-date">Date *</label>
+            <input type="date" id="notice-date" required>
+
+            <label for="notice-file">PDF Attachment <span class="hint">(optional, max 5MB)</span></label>
+            <input type="file" id="notice-file" accept=".pdf">
+
+            <p><button type="submit" class="btn">Publish Notice</button></p>
+          </form>
+        </div>
+
+        <div class="box table-box" id="notice-list"></div>
+      </div>
+
+      <!-- ===== TAB 3: create event ===== -->
+      <div class="tab-content" id="tab-event">
+        <h2>Create Event / Training Program</h2>
+        <p>The event shows on the home page between the publishing date and the deadline.</p>
+
+        <div class="box">
+          <form onsubmit="saveEvent(); return false;" id="event-form">
+            <label for="ev-title">Title *</label>
+            <input type="text" id="ev-title" required>
+
+            <label for="ev-desc">Description *</label>
+            <textarea id="ev-desc" required></textarea>
+
+            <div class="row">
+              <div>
+                <label for="ev-time">Date &amp; Time of event *</label>
+                <input type="datetime-local" id="ev-time" required>
+              </div>
+              <div>
+                <label for="ev-fee">Registration Fee * <span class="hint">(0 = free)</span></label>
+                <input type="number" id="ev-fee" min="0" value="0" required>
+              </div>
+            </div>
+
+            <div class="row">
+              <div>
+                <label for="ev-publish">Date of Publishing *</label>
+                <input type="date" id="ev-publish" required>
+              </div>
+              <div>
+                <label for="ev-deadline">Registration Deadline *</label>
+                <input type="date" id="ev-deadline" required>
+              </div>
+            </div>
+
+            <p><button type="submit" class="btn">Create Event</button></p>
+          </form>
+        </div>
+
+        <div class="box table-box" id="event-table"></div>
+      </div>
+
+      <!-- ===== TAB 4: participants ===== -->
+      <div class="tab-content" id="tab-participants">
+        <h2>Participants</h2>
+        <p>Choose an event to see who registered and confirm pending payments.</p>
+
+        <div class="box">
+          <label for="participant-event">Event</label>
+          <select id="participant-event" onchange="showParticipants()"></select>
+        </div>
+
+        <div class="box table-box" id="participant-table"></div>
+      </div>
+
+      <!-- ===== TAB 5: in-office registration ===== -->
+      <div class="tab-content" id="tab-office">
+        <h2>In-Office Registration</h2>
+        <p>For people who come to the office without internet or online payment.</p>
+
+        <div class="box">
+          <form onsubmit="registerInOffice(); return false;" id="office-form">
+            <label for="office-event">Event *</label>
+            <select id="office-event" onchange="updateOfficeFee()" required></select>
+
+            <p>Fee: <b id="office-fee">-</b></p>
+
+            <label for="office-name">Full Name *</label>
+            <input type="text" id="office-name" required>
+
+            <div class="row">
+              <div>
+                <label for="office-phone">Phone *</label>
+                <input type="tel" id="office-phone" required>
+              </div>
+              <div>
+                <label for="office-email">Email <span class="hint">(optional)</span></label>
+                <input type="email" id="office-email">
+              </div>
+            </div>
+
+            <label for="office-address">Address *</label>
+            <input type="text" id="office-address" required>
+
+            <label for="office-gender">Gender *</label>
+            <select id="office-gender" required>
+              <option value="">-- choose --</option>
+              <option value="female">Female</option>
+              <option value="male">Male</option>
+              <option value="other">Other</option>
+            </select>
+
+            <div id="office-payment-box">
+              <label for="office-payment">Payment *</label>
+              <select id="office-payment">
+                <option value="Paid in cash">Paid in cash</option>
+                <option value="Not paid yet">Not paid yet</option>
+              </select>
+            </div>
+
+            <p><button type="submit" class="btn">Register Person</button></p>
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="api.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>
